@@ -23,7 +23,7 @@ function MenuLinks() {
     const fluidCanvas = document?.getElementById('fluidCanvas');
     const layout = document?.getElementById('layout');
     const scrollbar = document?.getElementById('scrollbar');
-    const header = document?.querySelector('header');
+    const header = document?.querySelector('header[role="banner"]');
 
     gsap.set(refs.menuRef.current, { pointerEvents: 'none', autoAlpha: 0 });
     gsap.set(refs.menuLinksItemsRef.current, { x: '-100%' });

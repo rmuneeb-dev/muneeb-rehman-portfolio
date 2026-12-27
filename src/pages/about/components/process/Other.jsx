@@ -18,8 +18,6 @@ import { useWindowSize } from '@darkroom.engineering/hamo';
 
 const colors = ['#444444', '#f2ffbd'];
 
-const areEqual = () => true;
-
 const Other = memo(({ setPortals }) => {
   const [isLoading] = useStore(useShallow((state) => [state.isLoading]));
   const isMobile = useIsMobile();
@@ -33,6 +31,10 @@ const Other = memo(({ setPortals }) => {
   const windowSize = useWindowSize();
 
   useIsomorphicLayoutEffect(() => {
+    if (typeof window === 'undefined' || !windowSize.width) return undefined;
+    const scroller = document?.querySelector('main');
+    if (!scroller || !rightContainerRef.current || !leftContainerRef.current) return undefined;
+
     const vw = (coef) => windowSize.width * (coef / 100);
 
     const ctx = gsap.context(() => {
@@ -44,7 +46,7 @@ const Other = memo(({ setPortals }) => {
           end: `bottom-=${vw(30)}`,
           pin: leftContainerRef.current,
           scrub: true,
-          scroller: document?.querySelector('main'),
+          scroller,
           invalidateOnRefresh: true,
           pinSpacing: false,
         });
@@ -117,11 +119,12 @@ const Other = memo(({ setPortals }) => {
             });
           }
         });
+        ScrollTrigger.refresh();
       }
     });
 
     return () => {
-      ctx.kill();
+      ctx.revert();
       if (ScrollTrigger.getById('process')) {
         ScrollTrigger.getById('process').kill();
       }
@@ -157,15 +160,13 @@ const Other = memo(({ setPortals }) => {
     gsap.to(optionTitlesRef.current[index][optionIndex], { color: 'unset', duration: 0.35, ease: 'none' });
 
     const element = document?.querySelector('main');
-
-    element.classList.remove('color-change');
+    element?.classList.remove('color-change');
 
     const mainContainer = document.getElementById('mainContainer');
-
-    const fourthSection = mainContainer.querySelectorAll('section')[3];
-    const thirdSection = mainContainer.querySelectorAll('section')[2];
-    thirdSection.classList.remove('fill-change');
-    fourthSection.classList.remove('fill-change');
+    const fourthSection = mainContainer?.querySelectorAll('section')[3];
+    const thirdSection = mainContainer?.querySelectorAll('section')[2];
+    thirdSection?.classList.remove('fill-change');
+    fourthSection?.classList.remove('fill-change');
     setPortals((prevPortals) => {
       const existingPortal = prevPortals.findIndex((portal) => portal.title === option.title);
       if (existingPortal === -1) {
@@ -269,6 +270,6 @@ const Other = memo(({ setPortals }) => {
       </div>
     </section>
   );
-}, areEqual);
+});
 
 export default Other;

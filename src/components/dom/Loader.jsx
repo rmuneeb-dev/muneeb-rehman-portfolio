@@ -54,7 +54,7 @@ function Loader() {
       gsap.set(root.current, { x: '-100%', scale: 0.92 });
       gsap.set('main', { x: '0px', scale: 1, borderRadius: 0, height: 'auto', border: 'none', pointerEvents: 'auto' });
       if (layoutEl) gsap.set(layoutEl, { height: '100%' });
-      gsap.set('header', { autoAlpha: 1 });
+      gsap.set('header[role="banner"]', { autoAlpha: 1 });
       gsap.set([lineTopRef.current, lineBottomRef.current], { clearProps: 'transform' });
       hasCompletedRef.current = true;
       setIntroOut(true);
@@ -67,7 +67,7 @@ function Loader() {
       const layoutEl = document?.getElementById('layout');
       const corners = cornerRefs.current.filter(Boolean);
 
-      gsap.set('header', { autoAlpha: 0 });
+      gsap.set('header[role="banner"]', { autoAlpha: 0 });
       gsap.set(monogramRef.current, { autoAlpha: 0, y: 12 });
       gsap.set(fullNameRef.current, { yPercent: 105, autoAlpha: 0, letterSpacing: '0.08em' });
       gsap.set(shortNameRef.current, { yPercent: 105, autoAlpha: 0, letterSpacing: '0.05em' });
@@ -101,7 +101,7 @@ function Loader() {
           if (layoutEl) {
             gsap.set(layoutEl, { height: '100%' });
           }
-          gsap.set('header', { autoAlpha: 1 });
+          gsap.set('header[role="banner"]', { autoAlpha: 1 });
           gsap.set([lineTopRef.current, lineBottomRef.current], { clearProps: 'transform' });
           hasCompletedRef.current = true;
           setIntroOut(true);
@@ -274,7 +274,7 @@ function Loader() {
       }
 
       tl.to(
-        'header',
+        'header[role="banner"]',
         {
           autoAlpha: 1,
           duration: 0.45,

@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Transition as ReactTransition, SwitchTransition } from 'react-transition-group';
 
 import Footer from '@src/components/dom/Footer';
@@ -20,6 +20,11 @@ function Layout({ children, layoutRef, mainRef, router }) {
 
   const menuTime = useMemo(() => (isMenuOpen ? 0.8 : 0), [isMenuOpen]);
 
+  useEffect(() => {
+    const cleanPath = (router.asPath || '/').split('?')[0].split('#')[0];
+    setIsAbout(cleanPath === '/about');
+  }, [router.asPath, setIsAbout]);
+
   const handleEnter = useCallback(
     () => {
       if (introOut) {
@@ -27,9 +32,10 @@ function Layout({ children, layoutRef, mainRef, router }) {
 
         const tl = gsap.timeline({
           onComplete: () => {
-            setIsAbout(router.asPath === '/about');
+            const cleanPath = (router.asPath || '/').split('?')[0].split('#')[0];
+            setIsAbout(cleanPath === '/about');
             setIsLoading(false);
-            lenis.start();
+            lenis?.start();
           },
         });
 
@@ -43,7 +49,8 @@ function Layout({ children, layoutRef, mainRef, router }) {
             height: '90%',
             opacity: 1,
             onComplete: () => {
-              setIsAbout(router.asPath === '/about');
+              const cleanPath = (router.asPath || '/').split('?')[0].split('#')[0];
+              setIsAbout(cleanPath === '/about');
               setIsEntering(false);
             },
           },
@@ -88,7 +95,7 @@ function Layout({ children, layoutRef, mainRef, router }) {
             1.12,
           )
           .to(
-            'header',
+            'header[role="banner"]',
             {
               ease: 'power2.out',
               duration: 0.35,
@@ -118,7 +125,7 @@ function Layout({ children, layoutRef, mainRef, router }) {
       if (introOut) {
         if (enterTimelineRef.current) enterTimelineRef.current.pause();
 
-        lenis.stop();
+        lenis?.stop();
         if (isMenuOpen) {
           setIsMenuOpen(false);
         }
@@ -126,7 +133,7 @@ function Layout({ children, layoutRef, mainRef, router }) {
           const tl = gsap.timeline({
             onComplete: () => {
               setIsLoading(true);
-              lenis.scrollTo(0, { force: true });
+              lenis?.scrollTo(0, { force: true });
             },
           });
 
@@ -145,7 +152,7 @@ function Layout({ children, layoutRef, mainRef, router }) {
           }
 
           tl.to(
-            'header',
+            'header[role="banner"]',
             {
               ease: 'power2.inOut',
               autoAlpha: 0,
@@ -156,7 +163,7 @@ function Layout({ children, layoutRef, mainRef, router }) {
                   x: '100%',
                   borderRadius: '1.3888888889vw',
                 });
-                gsap.set('header', {
+                gsap.set('header[role="banner"]', {
                   left: 0,
                   top: 0,
                   scale: 1,

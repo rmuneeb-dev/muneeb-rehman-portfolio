@@ -4,23 +4,25 @@ import { useIsomorphicLayoutEffect } from '@src/hooks/useIsomorphicLayoutEffect'
 
 const useSplitAnimation = (ref, styles) => {
   useIsomorphicLayoutEffect(() => {
+    if (!ref.current) return undefined;
+
+    let splitted;
     const ctx = gsap.context(() => {
-      const splitted = new SplitType(ref.current, {
+      splitted = new SplitType(ref.current, {
         types: 'chars',
         tagName: 'span',
         charClass: styles.char,
       });
 
-      splitted.chars.forEach((char, i) => {
+      splitted.chars?.forEach((char, i) => {
         char.style.setProperty('--i', i);
       });
-
-      return () => {
-        splitted.kill();
-      };
     }, ref);
 
-    return () => ctx.kill();
+    return () => {
+      splitted?.revert();
+      ctx.revert();
+    };
   }, []);
 };
 

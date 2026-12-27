@@ -4,7 +4,7 @@ import * as THREE from 'three';
 
 import { Environment, Sphere, Text, View, useTexture } from '@react-three/drei';
 import { createPortal, extend, useFrame } from '@react-three/fiber';
-import { useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 
 import PropTypes from 'prop-types';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -30,14 +30,24 @@ function useRenderTargetTexture() {
   }, []);
 
 
-   useFrame(({ clock, gl }) => {
+  useEffect(() => {
+    return () => {
+      target?.dispose();
+    };
+  }, [target]);
+
+  useFrame(({ clock, gl }) => {
     const time = clock.getElapsedTime();
-    if (camera.current && mesh.current) {
+    if (camera.current && mesh.current && target && scene) {
       mesh.current.rotation.y = time;
 
+      const prevTarget = gl.getRenderTarget();
+      const prevScissor = gl.getScissorTest();
+      gl.setScissorTest(false);
       gl.setRenderTarget(target);
       gl.render(scene, camera.current);
-      gl.setRenderTarget(null);
+      gl.setRenderTarget(prevTarget);
+      gl.setScissorTest(prevScissor);
     }
   });
 
@@ -49,8 +59,10 @@ function useRenderTargetTexture() {
 export default function MagicBall({ roughness, color, isSphere, text }) {
   return (
     <View>
-      <Marble roughness={roughness} color={color} isSphere={isSphere} text={text} />
-      <Environment files={isSphere ? '/other/warehouse.hdr' : '/other/studio_small_09_1k.hdr'} blur={1} />
+      <Suspense fallback={null}>
+        <Marble roughness={roughness} color={color} isSphere={isSphere} text={text} />
+        <Environment files={isSphere ? '/other/warehouse.hdr' : '/other/studio_small_09_1k.hdr'} blur={1} />
+      </Suspense>
     </View>
   );
 }
@@ -152,25 +164,25 @@ function MagicMarbleMaterial({ roughness, color, texture, isSphere }) {
     '/other/noise2.png',
   ]);
 
-  const configureTexture = (texture) => {
-    texture.minFilter = THREE.NearestFilter;
-    texture.wrapS = texture.wrapT = THREE.MirroredRepeatWrapping;
-  };
+  useEffect(() => {
+    [baseTexture1, baseTexture2, heightVolumeTexture1].forEach((tex) => {
+      tex.minFilter = THREE.NearestFilter;
+      tex.wrapS = THREE.MirroredRepeatWrapping;
+      tex.wrapT = THREE.MirroredRepeatWrapping;
+      tex.needsUpdate = true;
+    });
+  }, [baseTexture1, baseTexture2, heightVolumeTexture1]);
 
-  configureTexture(baseTexture1);
-  configureTexture(baseTexture2);
-  configureTexture(heightVolumeTexture1);
-
-   const getTextures = (isSphere) => ({
-    baseMap: isSphere ? baseTexture2 : baseTexture2,
-    heightVolumeMap: isSphere ? baseTexture1 : heightVolumeTexture1,
+  const getTextures = (sphere) => ({
+    baseMap: baseTexture2,
+    heightVolumeMap: sphere ? baseTexture1 : heightVolumeTexture1,
   });
 
   const { baseMap, heightVolumeMap } = getTextures(isSphere);
 
-
   const [uniforms] = useState(() => ({
     time: { value: 0 },
+    uTime: { value: 0 },
     volumeColor: { value: new THREE.Color(color) },
     baseMap: { value: baseMap },
     heightVolumeMap: { value: heightVolumeMap },
@@ -187,6 +199,7 @@ function MagicMarbleMaterial({ roughness, color, texture, isSphere }) {
 
   useFrame(({ clock }) => {
     uniforms.time.value = 1 + clock.elapsedTime * 0.05;
+    uniforms.uTime.value = clock.elapsedTime;
   });
 
    const onBeforeCompile = (shader) => {
@@ -292,7 +305,7 @@ function MagicMarbleMaterial({ roughness, color, texture, isSphere }) {
       vec2 repeat = vec2(uRepeats.x, uRepeats.y);
       float animationSpeed = uUseTextAnimation ? uTime * uTextSpeed * 0.5: 0.0;
       vec2 uv = fract(animationSpeed + vUv * repeat);
-      vec3 textureColor = texture2D(uTexture, uv).rgb;
+      vec3 textureColor = uHasTexture ? texture2D(uTexture, uv).rgb : vec3(0.0);
 
       vec3 rayDir = normalize(v_dir) + rayDirPos;
       vec3 rayOrigin = v_pos + rayOrigPos;

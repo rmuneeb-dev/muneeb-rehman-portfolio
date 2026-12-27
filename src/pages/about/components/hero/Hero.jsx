@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react';
+import { useRef } from 'react';
 
 import Image from 'next/image';
 import clsx from 'clsx';
@@ -14,35 +14,32 @@ function Hero() {
   const isMobile = useIsMobile();
   const heroImageRef = useRef();
 
-  const mainScroller = useMemo(() => {
-    if (typeof window !== 'undefined') {
-      return document.querySelector('main');
-    }
-    return null;
-  }, []);
+  useIsomorphicLayoutEffect(() => {
+    const mainScroller = typeof window !== 'undefined' ? document.querySelector('main') : null;
+    if (!rootRef.current || !heroImageRef.current || !mainScroller) return undefined;
 
-  const setupHeroAnimation = () => {
+    const endValue = windowSize.height ? `bottom+=${windowSize.height * 0.35}` : 'bottom top';
+
     const ctx = gsap.context(() => {
-      gsap.set(heroImageRef.current, { yPercent: !isMobile ? -10 : 0 });
-      gsap.to(heroImageRef.current, {
-        yPercent: 20,
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: 'top top',
-          end: `bottom+=${windowSize.height * 0.35}`,
-          scrub: true,
-          scroller: mainScroller,
-          invalidateOnRefresh: true,
+      gsap.fromTo(
+        heroImageRef.current,
+        { yPercent: isMobile ? -4 : -6 },
+        {
+          yPercent: isMobile ? 4 : 6,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: rootRef.current,
+            start: 'top top',
+            end: endValue,
+            scrub: true,
+            scroller: mainScroller,
+            invalidateOnRefresh: true,
+          },
         },
-      });
+      );
     });
 
-    return ctx;
-  };
-
-  useIsomorphicLayoutEffect(() => {
-    const ctx = setupHeroAnimation();
-    return () => ctx.kill();
+    return () => ctx.revert();
   }, [windowSize.height, isMobile]);
 
   return (

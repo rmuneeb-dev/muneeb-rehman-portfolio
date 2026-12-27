@@ -1,32 +1,30 @@
-import { forwardRef, useRef } from 'react';
+import { Children, cloneElement, forwardRef, isValidElement, useRef } from 'react';
 
 import clsx from 'clsx';
 import styles from '@src/components/animationComponents/appearTitle/appearTitle.module.scss';
 import useIntersected from '@src/hooks/useIntersected';
-import { useIsomorphicLayoutEffect } from '@src/hooks/useIsomorphicLayoutEffect';
 
 const AppearTitle = forwardRef(({ children, index = -1, optionIndex = -1, isFooter = false }, ref) => {
   const containerRef = useRef();
-
   const intersected = useIntersected(containerRef);
 
-  useIsomorphicLayoutEffect(() => {
-    if (containerRef.current) {
-      const childArray = Array.from(containerRef.current.children);
+  const items = Children.toArray(children).map((child, i) => {
+    const cssIndex = isFooter ? i : i + 1;
+    const content = isValidElement(child)
+      ? cloneElement(child, {
+          style: {
+            ...(child.props.style || {}),
+            '--i': cssIndex,
+          },
+        })
+      : child;
 
-      childArray.forEach((child, i) => {
-        if (child instanceof HTMLElement) {
-          child.style.setProperty('--i', isFooter ? i : i + 1);
-
-          if (!isFooter) {
-            const wrapper = document.createElement('div');
-            wrapper.appendChild(child.cloneNode(true));
-            containerRef.current.replaceChild(wrapper, child);
-          }
-        }
-      });
+    if (isFooter) {
+      return content;
     }
-  }, [isFooter]);
+
+    return <div key={isValidElement(child) && child.key != null ? child.key : `appear-${i}`}>{content}</div>;
+  });
 
   return (
     <div
@@ -45,7 +43,7 @@ const AppearTitle = forwardRef(({ children, index = -1, optionIndex = -1, isFoot
         !intersected && isFooter && styles.notVisibleFooter,
       )}
     >
-      {children}
+      {items}
     </div>
   );
 });
