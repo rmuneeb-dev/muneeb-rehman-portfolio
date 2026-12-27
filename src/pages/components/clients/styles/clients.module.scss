@@ -1,0 +1,339 @@
+@import '@src/styles/functions';
+
+.root {
+  position: relative;
+  background-color: var(--white);
+  color: var(--black);
+  box-shadow: 0 0 0 calc(var(--layout-columns-gap) * 0.5) var(--white);
+  padding-top: calc(var(--layout-columns-gap) * 3.5);
+  padding-bottom: calc(var(--layout-columns-gap) * 4);
+  overflow: hidden;
+
+  @include mobile {
+    padding-top: calc(var(--layout-columns-gap) * 2.2);
+    padding-bottom: calc(var(--layout-columns-gap) * 2.5);
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--layout-columns-gap) * 0.45);
+  padding-bottom: calc(var(--layout-columns-gap) * 1.6);
+  border-bottom: 1px solid rgba(40, 40, 43, 0.16);
+
+  @include mobile {
+    padding-bottom: calc(var(--layout-columns-gap) * 1);
+  }
+}
+
+.labelRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55vw;
+
+  @include mobile {
+    gap: 2vw;
+  }
+}
+
+.labelDot {
+  width: 0.45vw;
+  height: 0.45vw;
+  border-radius: 50%;
+  background-color: var(--black);
+  display: inline-block;
+
+  @include mobile {
+    width: 1.6vw;
+    height: 1.6vw;
+  }
+}
+
+.sectionLabel {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(40, 40, 43, 0.72);
+}
+
+.sectionTitle {
+  color: var(--black);
+  margin: 0;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  column-gap: var(--layout-columns-gap);
+  align-items: center;
+  padding-top: calc(var(--layout-columns-gap) * 2.1);
+  padding-bottom: calc(var(--layout-columns-gap) * 2.1);
+  border-bottom: 1px solid rgba(40, 40, 43, 0.14);
+  transition: border-color 0.35s ease;
+
+  &:hover {
+    border-bottom-color: rgba(40, 40, 43, 0.42);
+
+    .plateRule {
+      transform: scaleX(1);
+    }
+
+    .watermarkNumber {
+      transform: translateX(0.5vw);
+      opacity: 0.24;
+    }
+
+    .companyWordmark {
+      transform: translateX(0.35vw);
+    }
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    row-gap: calc(var(--layout-columns-gap) * 1.1);
+    padding-top: calc(var(--layout-columns-gap) * 1.5);
+    padding-bottom: calc(var(--layout-columns-gap) * 1.5);
+  }
+}
+
+.plateLeft {
+  grid-column: 1 / 10;
+
+  @include mobile {
+    grid-column: 1 / -1;
+  }
+}
+
+.plateRight {
+  grid-column: 8 / 17;
+
+  @include mobile {
+    grid-column: 1 / -1;
+  }
+}
+
+.infoRight {
+  grid-column: 11 / 17;
+
+  @include mobile {
+    grid-column: 1 / -1;
+  }
+}
+
+.infoLeft {
+  grid-column: 1 / 7;
+
+  @include mobile {
+    grid-column: 1 / -1;
+  }
+}
+
+.plate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 20vw;
+  padding: calc(var(--layout-columns-gap) * 1.45) calc(var(--layout-columns-gap) * 1.6);
+  border-radius: calc(var(--layout-columns-gap) * 1);
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+
+  @include mobile {
+    min-height: 46vw;
+    padding: calc(var(--layout-columns-gap) * 0.95) calc(var(--layout-columns-gap) * 0.9);
+    border-radius: calc(var(--layout-columns-gap) * 0.65);
+  }
+}
+
+.plateDark {
+  background-color: var(--black);
+  color: var(--white);
+  border: 1px solid var(--black);
+
+  .plateRule {
+    background-color: var(--fillColor);
+  }
+
+  .plateMeta {
+    color: rgba(240, 244, 241, 0.72);
+  }
+
+  .watermarkNumber {
+    color: var(--white);
+    opacity: 0.1;
+  }
+}
+
+.plateLight {
+  background-color: rgba(40, 40, 43, 0.04);
+  color: var(--black);
+  border: 1px solid rgba(40, 40, 43, 0.18);
+
+  .plateRule {
+    background-color: var(--black);
+  }
+
+  .plateMeta {
+    color: rgba(40, 40, 43, 0.68);
+  }
+
+  .watermarkNumber {
+    color: var(--black);
+    opacity: 0.09;
+  }
+}
+
+.plateTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.plateIndex {
+  letter-spacing: 0.12em;
+  font-weight: 650;
+}
+
+.plateMeta {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.companyWordmark {
+  display: flex;
+  flex-direction: column;
+  margin-top: calc(var(--layout-columns-gap) * 1.1);
+  margin-bottom: calc(var(--layout-columns-gap) * 0.9);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.companyLine {
+  display: block;
+  font-size: clamp(1.75rem, 3.85vw, 4.6rem);
+  font-weight: 750;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+
+  @include mobile {
+    font-size: clamp(1.6rem, 7.6vw, 2.9rem);
+    line-height: 0.96;
+  }
+}
+
+.plateBottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: calc(var(--layout-columns-gap) * 1);
+}
+
+.plateRule {
+  display: block;
+  flex: 1;
+  height: 1px;
+  transform: scaleX(0.32);
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.watermarkNumber {
+  font-size: clamp(1.8rem, 3.2vw, 3.6rem);
+  font-weight: 750;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+
+  @include mobile {
+    font-size: clamp(1.6rem, 8vw, 2.6rem);
+  }
+}
+
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--layout-columns-gap) * 0.65);
+
+  @include mobile {
+    gap: calc(var(--layout-columns-gap) * 0.45);
+  }
+}
+
+.infoTopRow {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--layout-columns-gap) * 0.65);
+}
+
+.infoNumber {
+  color: var(--black);
+  letter-spacing: 0.04em;
+}
+
+.infoDash {
+  width: 2.2vw;
+  height: 1px;
+  background-color: rgba(40, 40, 43, 0.35);
+
+  @include mobile {
+    width: 7vw;
+  }
+}
+
+.infoDuration {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(40, 40, 43, 0.72);
+}
+
+.infoCompany {
+  color: var(--black);
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+
+.infoPosition {
+  margin: 0;
+  color: rgba(40, 40, 43, 0.88);
+  line-height: 1.35;
+}
+
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: calc(var(--layout-columns-gap) * 0.25);
+  padding-top: calc(var(--layout-columns-gap) * 0.55);
+  border-top: 1px solid rgba(40, 40, 43, 0.14);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(40, 40, 43, 0.72);
+  transition: color 0.25s ease;
+
+  &:hover {
+    color: var(--black);
+  }
+}
+
+.tagSep {
+  margin: 0 0.65vw;
+  opacity: 0.5;
+
+  @include mobile {
+    margin: 0 2.2vw;
+  }
+}
