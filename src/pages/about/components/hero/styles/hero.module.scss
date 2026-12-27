@@ -1,0 +1,73 @@
+@import '@src/styles/functions';
+
+.root {
+  position: relative;
+  height: 112svh;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 14svh;
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  box-shadow: none;
+  background-color: #ecebe7;
+
+  @include mobile {
+    padding-bottom: 10svh;
+    height: 82svh;
+  }
+
+  .titleContainer {
+    position: relative;
+    z-index: 2;
+    max-width: 70%;
+
+    @include mobile {
+      max-width: 100%;
+    }
+
+    .subTitle {
+      opacity: 0.78;
+    }
+
+    .title {
+      color: var(--white);
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.38);
+    }
+  }
+
+  .wrapper {
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 122svh;
+
+    @include mobile {
+      height: 90svh;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(16, 17, 20, 0.74) 0%, rgba(16, 17, 20, 0.28) 44%, rgba(16, 17, 20, 0.06) 100%);
+    }
+
+    .imageContainer {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+
+      > img {
+        object-fit: cover;
+        object-position: center 22%;
+      }
+    }
+  }
+}

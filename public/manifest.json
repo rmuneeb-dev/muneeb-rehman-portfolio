@@ -1,0 +1,25 @@
+{
+  "name": "Muneeb Rehman — UI/UX Designer × Frontend Developer",
+  "short_name": "MR — Portfolio",
+  "description": "Muneeb Rehman is a UI/UX Designer × Frontend Developer based in Lahore, Pakistan. I design thoughtful digital experiences and build the interactions behind them.",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#28282b",
+  "background_color": "#f0f4f1",
+  "start_url": "/",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait"
+}
