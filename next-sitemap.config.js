@@ -1,5 +1,5 @@
 module.exports = {
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://github.com/rmuneeb-dev',
-  generateRobotsTxt: true, // (optional)
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://muneeb-rehman-portfolio.vercel.app',
+  generateRobotsTxt: true,
   generateIndexSitemap: false,
 };
