@@ -95,7 +95,14 @@ function Projects() {
                       {project.number} / 04 · {project.category}
                     </h6>
                     <h3 className="h3">{project.title}</h3>
+                    <p className={clsx('p-l', styles.shortDesc)}>{project.shortDesc}</p>
                     <p className={clsx('p-xs', styles.contribution)}>{project.contribution}</p>
+                    <span className={clsx('p-xs', styles.caseStudyBtn)}>
+                      <span>View Case Study</span>
+                      <span className={styles.caseStudyArrow} aria-hidden="true">
+                        ↗
+                      </span>
+                    </span>
                   </div>
                   <div className={styles.imageContainer}>
                     <Image src={project.img} fill sizes="100%" alt={project.title} />

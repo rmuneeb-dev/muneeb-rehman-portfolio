@@ -92,6 +92,14 @@ function Page() {
                       {project.number} / 04 · {project.category}
                     </h6>
                     <h3 className={clsx(styles.text, 'h3')}>{project.title}</h3>
+                    <p className={clsx(styles.text, 'p-l', styles.shortDesc)}>{project.shortDesc}</p>
+                    <p className={clsx(styles.text, 'p-xs', styles.contribution)}>{project.contribution}</p>
+                    <span className={clsx('p-xs', styles.caseStudyBtn)}>
+                      <span>View Case Study</span>
+                      <span className={styles.caseStudyArrow} aria-hidden="true">
+                        ↗
+                      </span>
+                    </span>
                   </div>
                   <div className={styles.imageContainer}>
                     <Image priority={index === 0} sizes="100%" src={project.img} fill alt={project.title} />

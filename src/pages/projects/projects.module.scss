@@ -56,6 +56,7 @@
       position: relative;
       contain: paint;
       cursor: pointer;
+      background-color: #111318;
       height: 100svh;
       padding: 0;
       width: 100%;
@@ -71,8 +72,16 @@
             .projectsDetails {
               > h6,
               h3 {
-                color: var(--black);
-                text-shadow: 0.1vw 0.1vw 0.1vw var(--white);
+                color: var(--white);
+                text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+              }
+              .caseStudyBtn {
+                background-color: var(--white);
+                border-color: var(--white);
+                color: #0c0d10;
+              }
+              .caseStudyArrow {
+                transform: translate(2px, -2px);
               }
             }
           }
@@ -121,7 +130,46 @@
             h3 {
               transition: all 0.6s cubic-bezier(0.4, 0, 0.1, 1);
               color: var(--white);
-              text-shadow: unset;
+              text-shadow: 0 2px 12px rgba(0, 0, 0, 0.38);
+            }
+            .shortDesc {
+              max-width: 34ch;
+              line-height: 1.45;
+              opacity: 0.92;
+              @include mobile {
+                display: none;
+              }
+            }
+            .contribution {
+              letter-spacing: 0.1em;
+              text-transform: uppercase;
+              opacity: 0.85;
+            }
+            .caseStudyBtn {
+              display: inline-flex;
+              align-items: center;
+              gap: 0.45rem;
+              width: max-content;
+              margin-top: calc(var(--layout-columns-gap) * 0.25);
+              padding: 0.68rem 1.2rem;
+              border: 1px solid rgba(255, 255, 255, 0.55);
+              border-radius: 999px;
+              background-color: rgba(255, 255, 255, 0.12);
+              backdrop-filter: blur(8px);
+              color: var(--white);
+              letter-spacing: 0.1em;
+              text-transform: uppercase;
+              transition:
+                background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+              @include mobile {
+                padding: 0.48rem 0.95rem;
+              }
+            }
+            .caseStudyArrow {
+              display: inline-block;
+              transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
             }
           }
           .imageContainer {

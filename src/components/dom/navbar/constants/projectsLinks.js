@@ -1,19 +1,19 @@
 const projectsLinks = [
   {
-    title: 'FLOW GO',
-    href: '/projects/flow-go',
+    title: 'Flow Go',
+    href: '/work/flow-go',
   },
   {
-    title: 'TUBBZ',
-    href: '/projects/tubbz',
+    title: 'Tubbz',
+    href: '/work/tubbz',
   },
   {
-    title: 'CONNECTX',
-    href: '/projects/connectx',
+    title: 'ConnectX',
+    href: '/work/connectx',
   },
   {
-    title: 'MASSEY REPORT',
-    href: '/projects/massey-report',
+    title: 'Massey Report',
+    href: '/work/massey-report',
   },
 ];
 

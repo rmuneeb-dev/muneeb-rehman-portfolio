@@ -11,6 +11,10 @@ const ROUTE_LABELS = {
   '/': 'HOME',
   '/about': 'ABOUT',
   '/projects': 'PROJECTS',
+  '/work/flow-go': 'FLOW GO',
+  '/work/tubbz': 'TUBBZ',
+  '/work/connectx': 'CONNECTX',
+  '/work/massey-report': 'MASSEY REPORT',
   '/projects/flow-go': 'FLOW GO',
   '/projects/tubbz': 'TUBBZ',
   '/projects/connectx': 'CONNECTX',
@@ -44,14 +48,29 @@ function Loader() {
 
     setIsAbout(router.asPath === '/about');
 
+    const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      const layoutEl = document?.getElementById('layout');
+      gsap.set(root.current, { x: '-100%', scale: 0.92 });
+      gsap.set('main', { x: '0px', scale: 1, borderRadius: 0, height: 'auto', border: 'none', pointerEvents: 'auto' });
+      if (layoutEl) gsap.set(layoutEl, { height: '100%' });
+      gsap.set('header', { autoAlpha: 1 });
+      gsap.set([lineTopRef.current, lineBottomRef.current], { clearProps: 'transform' });
+      hasCompletedRef.current = true;
+      setIntroOut(true);
+      setIsLoading(false);
+      lenis.start();
+      return undefined;
+    }
+
     const ctx = gsap.context(() => {
       const layoutEl = document?.getElementById('layout');
       const corners = cornerRefs.current.filter(Boolean);
 
       gsap.set('header', { autoAlpha: 0 });
-      gsap.set(monogramRef.current, { autoAlpha: 0, y: 10 });
-      gsap.set(fullNameRef.current, { yPercent: 105, autoAlpha: 0, letterSpacing: '0.06em' });
-      gsap.set(shortNameRef.current, { yPercent: 105, autoAlpha: 0, letterSpacing: '0.04em' });
+      gsap.set(monogramRef.current, { autoAlpha: 0, y: 12 });
+      gsap.set(fullNameRef.current, { yPercent: 105, autoAlpha: 0, letterSpacing: '0.08em' });
+      gsap.set(shortNameRef.current, { yPercent: 105, autoAlpha: 0, letterSpacing: '0.05em' });
       gsap.set([lineTopRef.current, lineBottomRef.current], { scaleX: 0 });
       gsap.set(sweepRef.current, { scaleX: 0, transformOrigin: 'left center' });
       gsap.set(corners, { autoAlpha: 0, scale: 0.72 });
@@ -91,14 +110,14 @@ function Loader() {
         },
       });
 
-      // 1. Calm opening aperture + Muneeb Rehman entrance (0s -> 0.78s)
+      // 1. Cinematic entrance & Muneeb Rehman reveal (0s -> 1.08s, holds through 2.45s)
       tl.to(
         corners,
         {
           autoAlpha: 1,
           scale: 1,
-          duration: 0.5,
-          stagger: 0.04,
+          duration: 0.65,
+          stagger: 0.05,
           ease: 'power3.out',
         },
         0,
@@ -108,19 +127,19 @@ function Loader() {
           {
             autoAlpha: 1,
             y: 0,
-            duration: 0.48,
+            duration: 0.65,
             ease: 'power3.out',
           },
-          0.08,
+          0.12,
         )
         .to(
           [lineTopRef.current, lineBottomRef.current],
           {
             scaleX: 1,
-            duration: 0.62,
+            duration: 0.85,
             ease: 'power3.inOut',
           },
-          0.04,
+          0.05,
         )
         .to(
           fullNameRef.current,
@@ -128,30 +147,30 @@ function Loader() {
             yPercent: 0,
             autoAlpha: 1,
             letterSpacing: '-0.02em',
-            duration: 0.68,
+            duration: 0.9,
             ease: 'expo.out',
           },
-          0.12,
+          0.18,
         )
         .to(
           sweepRef.current,
           {
-            scaleX: 0.52,
-            duration: 0.8,
-            ease: 'power2.inOut',
+            scaleX: 0.56,
+            duration: 1.9,
+            ease: 'power1.inOut',
           },
-          0.12,
+          0.22,
         )
-        // 2. Smooth masked glide: Muneeb Rehman -> UI/UX × Frontend (0.94s -> 1.62s)
+        // 2. Graceful transition to UI/UX × Frontend (2.42s -> 3.16s)
         .to(
           fullNameRef.current,
           {
             yPercent: -108,
             autoAlpha: 0,
-            duration: 0.48,
+            duration: 0.55,
             ease: 'power3.inOut',
           },
-          0.94,
+          2.42,
         )
         .to(
           shortNameRef.current,
@@ -159,87 +178,87 @@ function Loader() {
             yPercent: 0,
             autoAlpha: 1,
             letterSpacing: '-0.01em',
-            duration: 0.56,
+            duration: 0.64,
             ease: 'expo.out',
           },
-          1.06,
+          2.58,
         )
         .to(
           sweepRef.current,
           {
             scaleX: 1,
-            duration: 0.64,
+            duration: 0.9,
             ease: 'power2.inOut',
           },
-          0.98,
+          2.38,
         )
-        // 3. Soft settle & graceful reveal into the site (1.76s -> 2.52s)
+        // 3. Smooth cinematic exit into the portfolio (3.32s -> 4.32s)
         .to(
           shortNameRef.current,
           {
             yPercent: -24,
             autoAlpha: 0,
-            duration: 0.38,
+            duration: 0.42,
             ease: 'power2.in',
           },
-          1.72,
+          3.32,
         )
         .to(
           [lineTopRef.current, lineBottomRef.current],
           {
             scaleX: 0,
-            duration: 0.38,
+            duration: 0.46,
             ease: 'power3.inOut',
           },
-          1.76,
+          3.36,
         )
         .to(
           [monogramRef.current, ...corners],
           {
             autoAlpha: 0,
-            scale: 1.08,
-            duration: 0.34,
+            scale: 1.06,
+            duration: 0.38,
             ease: 'power2.in',
           },
-          1.76,
+          3.36,
         )
         .to(
           root.current,
           {
             scale: 0.92,
             borderRadius: '1.3888888889vw',
-            duration: 0.34,
+            duration: 0.4,
             ease: 'power3.inOut',
           },
-          1.82,
+          3.44,
         )
         .to(
           root.current,
           {
             x: '-100%',
-            duration: 0.56,
+            duration: 0.66,
             ease: 'expo.inOut',
           },
-          1.98,
+          3.64,
         )
         .to(
           'main',
           {
             x: '0px',
-            duration: 0.56,
+            duration: 0.66,
             ease: 'expo.inOut',
           },
-          1.98,
+          3.64,
         )
         .to(
           'main',
           {
             scale: 1,
             borderRadius: 0,
-            duration: 0.44,
+            duration: 0.48,
             ease: 'power3.out',
           },
-          2.28,
+          3.96,
         );
 
       if (layoutEl) {
@@ -247,10 +266,10 @@ function Loader() {
           layoutEl,
           {
             height: '100%',
-            duration: 0.44,
+            duration: 0.48,
             ease: 'power3.out',
           },
-          2.28,
+          3.96,
         );
       }
 
@@ -258,10 +277,10 @@ function Loader() {
         'header',
         {
           autoAlpha: 1,
-          duration: 0.42,
+          duration: 0.45,
           ease: 'power2.out',
         },
-        2.34,
+        4.04,
       );
     });
 

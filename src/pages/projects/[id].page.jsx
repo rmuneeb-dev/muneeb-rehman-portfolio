@@ -1,115 +1,14 @@
-/* eslint-disable react/jsx-props-no-spreading */
-import { useEffect, useMemo, useRef } from 'react';
-
-import CustomHead from '@src/components/dom/CustomHead';
-import NextProject from '@src/pages/projects/components/nextProject/NextProject';
-import ProjectDetails from '@src/pages/projects/components/projectDetails/ProjectDetails';
-import ProjectImages from '@src/pages/projects/components/projectsImages/ProjectImages';
-import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
-import clsx from 'clsx';
-import { gsap } from 'gsap';
+import CaseStudyView from '@src/components/caseStudy/CaseStudyView';
 import projects from '@src/constants/projects';
-import styles from '@src/pages/projects/project.module.scss';
-import useIsMobile from '@src/hooks/useIsMobile';
-import { useIsomorphicLayoutEffect } from '@src/hooks/useIsomorphicLayoutEffect';
-import { useShallow } from 'zustand/react/shallow';
-import { useStore } from '@src/store';
-import { useWindowSize } from '@darkroom.engineering/hamo';
+import { useMemo } from 'react';
 
-function Page({ id }) {
-  const isMobile = useIsMobile();
-  const rightContainerRef = useRef();
-  const leftContainerRef = useRef();
-  const [isLoading, setFluidColor] = useStore(useShallow((state) => [state.isLoading, state.setFluidColor]));
-  const windowSize = useWindowSize();
+function ProjectCaseStudyPage({ id }) {
+  const index = useMemo(() => projects.findIndex((p) => p.id === id), [id]);
+  const currentProject = projects[index] || projects[0];
+  const prevProject = projects[(index - 1 + projects.length) % projects.length];
+  const nextProject = projects[(index + 1) % projects.length];
 
-  const projectIndex = useMemo(() => projects.findIndex((project) => project.id === id), [id]);
-  const currentProject = useMemo(() => projects[projectIndex], [projectIndex]);
-
-  const updateCSSVariables = (project) => {
-    gsap.set('html', {
-      '--black': project.primary,
-      '--white': project.secondary,
-      '--accentColor': project.accentColor,
-      '--fillColor': project.fillColor,
-      '--menuColor': project.menuColor,
-      '--menuFontColor': project.menuFontColor,
-    });
-  };
-
-  useIsomorphicLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      if (!isLoading && !isMobile) {
-        ScrollTrigger.create({
-          id: 'project',
-          trigger: rightContainerRef.current,
-          start: 'top top',
-          end: 'bottom bottom',
-          pin: leftContainerRef.current,
-          scrub: true,
-          scroller: document?.querySelector('main'),
-          invalidateOnRefresh: true,
-          pinSpacing: false,
-        });
-      }
-    });
-
-    return () => {
-      ctx.kill();
-      ScrollTrigger.getById('project')?.kill();
-    };
-  }, [isMobile, isLoading, windowSize.width]);
-
-  useEffect(() => {
-    if (currentProject) {
-      updateCSSVariables(currentProject);
-      setFluidColor(currentProject.fluidColor);
-    }
-    return () => {
-      updateCSSVariables({
-        primary: '#28282b',
-        secondary: '#f0f4f1',
-        accentColor: '#f9f9f9',
-        fillColor: '#f2ffbd',
-        menuColor: '#28282b',
-        menuFontColor: '#f0f4f1',
-      });
-      setFluidColor('#d7d7d4');
-    };
-  }, [currentProject]);
-
-  const seo = useMemo(
-    () => ({
-      title: `Muneeb Rehman — ${currentProject.title}`,
-      description: currentProject.company
-        ? `${currentProject.title} project with ${currentProject.company} by Muneeb Rehman, UI/UX Designer × Frontend Developer.`
-        : `${currentProject.title} project by Muneeb Rehman, UI/UX Designer × Frontend Developer based in Lahore, Pakistan.`,
-      keywords: [
-        `${currentProject.title}`,
-        `Muneeb Rehman ${currentProject.title}`,
-        ...(currentProject.company ? [currentProject.company] : []),
-        'Muneeb Rehman',
-        'UI/UX Design',
-        'Frontend Development',
-      ],
-    }),
-    [currentProject],
-  );
-
-  return (
-    <>
-      <CustomHead {...seo} />
-      <section className={clsx(styles.root, 'layout-grid-inner')}>
-        <div ref={leftContainerRef} className={styles.leftContainer}>
-          <ProjectDetails project={currentProject} />
-        </div>
-        <div ref={rightContainerRef} className={styles.rightContainer}>
-          <ProjectImages project={currentProject} />
-        </div>
-      </section>
-      <NextProject nextProject={projectIndex === projects.length - 1 ? projects[0] : projects[projectIndex + 1]} />
-    </>
-  );
+  return <CaseStudyView project={currentProject} prevProject={prevProject} nextProject={nextProject} />;
 }
 
 export async function getStaticPaths() {
@@ -122,4 +21,4 @@ export async function getStaticProps(context) {
   return { props: { id: params.id } };
 }
 
-export default Page;
+export default ProjectCaseStudyPage;

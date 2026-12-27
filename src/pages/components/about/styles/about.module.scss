@@ -206,9 +206,34 @@
 }
 
 .identity {
-  margin-bottom: calc(var(--layout-columns-gap) * 0.45);
+  margin-bottom: calc(var(--layout-columns-gap) * 0.3);
   color: var(--black);
   letter-spacing: -0.01em;
+}
+
+.tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: calc(var(--layout-columns-gap) * 0.55);
+  color: rgba(40, 40, 43, 0.72);
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+.taglineRule {
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  background-color: var(--black);
+  opacity: 0.42;
+}
+
+.taglineAccent {
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--black);
 }
 
 .statement {

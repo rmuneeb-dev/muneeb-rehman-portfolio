@@ -124,6 +124,11 @@ function About() {
 
           <div data-about-block className={styles.dividerBlock}>
             <p className={clsx('p-l', 'medium', styles.identity)}>UI/UX Designer × Frontend Developer</p>
+            <p className={clsx('p-l', styles.tagline)}>
+              <span className={styles.taglineRule} aria-hidden="true" />
+              <span>Call me </span>
+              <strong className={styles.taglineAccent}>MR.</strong>
+            </p>
             <p className={clsx('h6', styles.statement)}>&ldquo;I design thoughtful digital experiences and build the interactions behind them.&rdquo;</p>
           </div>
 
